@@ -304,6 +304,12 @@ details.method[open] summary::after{content:"–"}
 .acc-body dd{margin:2px 0 0; font-size:15px}
 .acc-body .why{background:var(--bg2); border-radius:14px; padding:14px 16px; font-size:15px; color:var(--ink2); margin-top:16px}
 .src{margin-top:22px; font-size:12px; color:var(--ink3)}
+.qsrc{margin:12px 0 0; padding:0; list-style:none; font-size:12px; line-height:1.4; color:var(--ink3)}
+.qsrc li{display:flex; gap:8px; align-items:baseline; margin-top:6px}
+.qsrc .lv{flex:0 0 auto; font-size:10px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink2);
+  background:var(--bg2); border-radius:6px; padding:2px 6px}
+.qsrc a{color:var(--green-d); text-decoration:none; overflow-wrap:anywhere}
+.qsrc a:active{opacity:.6}
 
 .toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); background:rgba(29,29,31,.92);
   color:#fff; padding:12px 22px; border-radius:980px; font-size:15px; opacity:0; pointer-events:none;
@@ -449,20 +455,24 @@ const QUESTIONS = [
       { txt:'In den Restmüll',    score:1 }
     ],
     right:2,
-    why:'Thermopapier ist mit chemischen Farbentwicklern beschichtet. Im Papierrecycling gelangen sie ins Wasser und ins neue Papier. Der Bon gehört deshalb in den Restmüll.'
+    why:'Das Heilbronner Abfall-ABC führt Kassenzettel beim Restmüll. Kassenbons sind meist aus Thermopapier, das mit Chemikalien beschichtet ist. Das Umweltbundesamt rät deshalb aus Vorsorge, alle Thermopapiere in den Restmüll zu geben.',
+    src:[ { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Kassenzettel)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=K' },
+          { lvl:'Deutschland', name:'Umweltbundesamt: Kassenbons gehören nicht ins Altpapier', url:'https://www.umweltbundesamt.de/themen/kassenbons-gehoeren-nicht-ins-altpapier' } ]
   },
   {
     type:'choice', cat:'textil', art:'textil',
     pix:'jeans',
     title:'Jeans mit Loch, eine einzelne Socke.',
-    scene:'Beides ist sauber. Darf es in den Altkleidercontainer?',
+    scene:'Beides ist sauber, aber durchgescheuert und nicht mehr tragbar. Wohin damit?',
     options:[
-      { txt:'Ja, wenn es sauber und trocken ist', score:1 },
-      { txt:'Nein, beides in den Restmüll',       score:0 },
-      { txt:'Nur die Jeans',                      score:0 }
+      { txt:'In den Altkleidercontainer',                    score:0 },
+      { txt:'In den Restmüll',                               score:1 },
+      { txt:'Jeans in den Container, Socke in den Restmüll', score:0 }
     ],
-    right:0,
-    why:'Saubere, aber kaputte Textilien sind Rohstoff für Putzlappen, Reißwolle und Dämmmaterial. Am besten in einem zugebundenen Beutel einwerfen. Stark verschmutzte, ölige, nasse oder schimmelige Kleidung gehört in den Restmüll.'
+    right:1,
+    why:'In Heilbronn kommen nur saubere und noch tragbare Textilien in den Altkleidercontainer oder zum Recyclinghof. Dreckige, nasse und zerschlissene Kleidung gehört in den Restmüll. Gut erhaltene Kleidung bleibt ein Fall für den Container: sauber, trocken und im Beutel verpackt.',
+    src:[ { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Alttextilien)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=A' },
+          { lvl:'Stadt', name:'Stadt Heilbronn, Depotcontainer Alttextilien', url:'https://abfallwirtschaft.heilbronn.de/abfallentsorgung/abfallannahme/depotcontainer/alttextilien' } ]
   },
   {
     type:'choice', cat:'papier', art:'glas',
@@ -475,7 +485,10 @@ const QUESTIONS = [
       { txt:'Ja, aber alles ins Weißglas',         score:0 }
     ],
     right:1,
-    why:'Trinkgläser, Auflaufformen, Spiegel und Fensterglas haben eine andere Zusammensetzung und schmelzen erst bei höheren Temperaturen als Flaschen und Konservengläser. Im Altglas führen sie zu Einschlüssen und Fehlern in neuen Flaschen.'
+    why:'Ins Altglas gehören nur Glasverpackungen wie Flaschen und Konservengläser. Trinkgläser, Vasen, Spiegel, Fensterglas und hitzebeständiges Glas wie Auflaufformen kommen in Heilbronn in den Restmüll. Laut Umweltbundesamt lassen sich solche Glasarten bei der Aufbereitung schwer aussortieren und können zu Produktionsausfällen führen.',
+    src:[ { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Glastrinkgläser)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=G' },
+          { lvl:'Stadt', name:'Stadt Heilbronn, Depotcontainer Altglas', url:'https://abfallwirtschaft.heilbronn.de/abfallentsorgung/abfallannahme/depotcontainer/altglas' },
+          { lvl:'Deutschland', name:'Umweltbundesamt: Glas und Altglas', url:'https://www.umweltbundesamt.de/daten/umweltzustand-trends/ressourcen-abfall/verwertung-entsorgung-ausgewaehlter-abfallarten/glas-altglas' } ]
   },
   {
     type:'choice', cat:'bio', art:'bio',
@@ -488,7 +501,9 @@ const QUESTIONS = [
       { txt:'Ja, beides in die Biotonne', score:1 }
     ],
     right:2,
-    why:'Auf dem Kompost im Garten verrotten Zitrusschalen langsam. In Kompostieranlagen herrschen bis zu 70 Grad. Dort werden die Schalen und die geringen Reste an Pflanzenschutzmitteln abgebaut.'
+    why:'Das Heilbronner Abfall-ABC führt Zitronenschalen und Obstreste bei der Biotonne. Einen Unterschied zwischen Bio-Ware und gespritzter Ware macht es dabei nicht. Bananenschalen sind nicht einzeln genannt, sie zählen zu den Obstresten.',
+    src:[ { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Zitronenschale)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=Z' },
+          { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Obstreste)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=O' } ]
   },
   {
     type:'choice', cat:'bio', art:'beutel',
@@ -501,7 +516,8 @@ const QUESTIONS = [
       { txt:'Ja, wenn er zerkleinert ist',         score:0 }
     ],
     right:0,
-    why:'Die Beutel brauchen oft 6 bis 12 Wochen zum Verrotten. Viele Kompostieranlagen arbeiten in 2 bis 4 Wochen. Sortieranlagen können Bioplastik außerdem nicht von normalem Plastik unterscheiden und sortieren es aus. Einzelne Kommunen erlauben Ausnahmen.'
+    why:'Kompostierbare Plastikbeutel und Biobeutel aus Maisstärke verrotten in den Anlagen zu langsam. Sie gehören deshalb nicht in die Biotonne, so der Landkreis Heilbronn. Für feuchte Küchenabfälle eignen sich Zeitungspapier oder Papiertüten.',
+    src:[ { lvl:'Landkreis', name:'Landkreis Heilbronn: Bioabfall, ein echter Wertstofflieferant', url:'https://www.landkreis-heilbronn.de/bioabfall-ein-echter-wertstofflieferant.53078.htm' } ]
   },
   /* --- schwer --- */
   {
@@ -515,7 +531,10 @@ const QUESTIONS = [
       { txt:'Beide zum Elektroschrott',                        score:0 }
     ],
     right:1,
-    why:'Glühbirnen und Halogenlampen enthalten keine Elektronik und gehören in den Restmüll, nie ins Altglas. LED- und Energiesparlampen enthalten Elektronik, Energiesparlampen zusätzlich Quecksilber. Sie gehen zur Sammelstelle oder in die Sammelbox im Handel.'
+    why:'Glühbirnen und Halogenlampen gelten nicht als Elektrogeräte und gehören in den Restmüll, nie ins Altglas. LED- und Energiesparlampen sind Elektrogeräte, Energiesparlampen enthalten zusätzlich Quecksilber. In Heilbronn gehen sie zum Recyclinghof oder zurück zum Händler.',
+    src:[ { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Glühbirne)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=G' },
+          { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Beleuchtungskörper)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=B' },
+          { lvl:'Deutschland', name:'Umweltbundesamt: Wohin mit kaputten Lampen?', url:'https://www.umweltbundesamt.de/service/uba-fragen/wohin-kaputten-lampen' } ]
   },
   {
     type:'choice', cat:'plastik', art:'becher',
@@ -528,7 +547,9 @@ const QUESTIONS = [
       { txt:'Deckel ab, beides einzeln in den Gelben Sack', score:1 }
     ],
     right:2,
-    why:'Die Dose ist eine Verbundverpackung mit Aluminium- und Kunststoffschicht innen. Sie zählt als Verkaufsverpackung. Deckel und Dose gehören beide in den Gelben Sack, aber nicht zusammengesteckt.'
+    why:'Die Dose ist eine Verbundverpackung aus Pappe, Metall und Kunststoff. Verbundverpackungen gehören in Heilbronn in die Gelbe Tonne oder den Gelben Sack. Deckel abnehmen und einzeln einwerfen ist ein allgemeiner Sortiertipp: Das Umweltbundesamt rät, Verpackungen soweit möglich in ihre Einzelteile zu trennen.',
+    src:[ { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Verbundverpackungen)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=V' },
+          { lvl:'Deutschland', name:'Umweltbundesamt: Mülltrennung', url:'https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/muelltrennung' } ]
   },
   {
     type:'choice', cat:'plastik', art:'plastik',
@@ -541,7 +562,10 @@ const QUESTIONS = [
       { txt:'In die Biotonne',    score:0 }
     ],
     right:0,
-    why:'Töpfe, in denen Pflanzen verkauft werden, gelten als Verkaufsverpackung und gehören in den Gelben Sack. Dicke Übertöpfe sind keine Verpackung. Schwarzes Plastik erkennen die Scanner der Sortieranlagen oft schlecht, der Gelbe Sack bleibt trotzdem der richtige Weg.'
+    why:'Töpfe, die nur für Verkauf und Transport der Pflanze gedacht sind, zählen nach dem Verpackungsgesetz als Verpackung. Kunststoffverpackungen gehören in Heilbronn in die Gelbe Tonne oder den Gelben Sack. Ein Kunststofftopf, in dem die Pflanze bleiben soll, ist keine Verpackung. Er kommt auf den Recyclinghof (Container für Kunststoffe).',
+    src:[ { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Kunststoffverpackungen)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=K' },
+          { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Blumentöpfe)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=B' },
+          { lvl:'Deutschland', name:'Verpackungsgesetz, Anlage 1', url:'https://www.gesetze-im-internet.de/verpackg/anlage_1.html' } ]
   },
   {
     type:'choice', cat:'textil', art:'textil',
@@ -554,7 +578,8 @@ const QUESTIONS = [
       { txt:'Zum Schadstoffmobil', score:0 }
     ],
     right:1,
-    why:'Textilien sind keine Verpackung, der Gelbe Sack scheidet aus. Im Altkleidercontainer würde die schmutzige Jacke gute Kleidung verderben. Membranen enthalten oft PFAS. In der Müllverbrennung werden diese Stoffe bei hohen Temperaturen zerstört.'
+    why:'Textilien sind keine Verpackung, der Gelbe Sack scheidet aus. In den Altkleidercontainer kommt in Heilbronn nur Sauberes und noch Tragbares. Dreckige, nasse und zerschlissene Kleidung gehört in den Restmüll, auch eine Funktionsjacke.',
+    src:[ { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Bekleidung)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=B' } ]
   },
   {
     type:'choice', cat:'elektro', art:'phone',
@@ -567,7 +592,9 @@ const QUESTIONS = [
       { txt:'Beides zum Elektroschrott',                      score:1 }
     ],
     right:2,
-    why:'Alles mit Kabel, Batterie oder Akku gilt als Elektrogerät. Erkennbar ist das am Symbol der durchgestrichenen Mülltonne. Die verbauten Knopfzellen und Platinen können Brände auslösen und enthalten wertvolle Rohstoffe.'
+    why:'Was mit Strom aus Kabel, Batterie oder Akku arbeitet, gilt als Elektrogerät. LED-Schuhe und singende Grußkarten nennt das Umweltbundesamt ausdrücklich. Solche Geräte enthalten wertvolle Rohstoffe wie Gold, Silber oder Kupfer, manche auch Lithium-Batterien. In Heilbronn: Recyclinghof (Container für Elektrokleingeräte) oder Rückgabe im Handel.',
+    src:[ { lvl:'Deutschland', name:'Umweltbundesamt: „Unsichtbarer“ Elektroschrott (Pressemitteilung 37/2023)', url:'https://www.umweltbundesamt.de/presse/pressemitteilungen/unsichtbarer-elektroschrott-auch-moebel-kleidung' },
+          { lvl:'Stadt', name:'Stadt Heilbronn, Abfall-ABC (Elektrokleingeräte)', url:'https://abfallwirtschaft.heilbronn.de/abfall-abc?tx_heilbronn_content[action]=letter&tx_heilbronn_content[letter]=E' } ]
   }
 ];
 
@@ -587,19 +614,21 @@ const TYPES = [
 
 // Recycling-Guide: ein Eintrag je Frage, gleiche Reihenfolge wie QUESTIONS
 const GUIDE = [
-  { f:9,  t:'KASSENBON',          to:'Restmüll',            tip:'Thermopapier ist beschichtet und stört das Papierrecycling. Auch Backpapier und benutzte Taschentücher gehören nicht ins Altpapier.' },
-  { f:0,  t:'KAPUTTE KLEIDUNG',   to:'Altkleidercontainer', tip:'Sauber und trocken, am besten im zugebundenen Beutel. Daraus werden Putzlappen und Dämmstoff. Tragbares lieber weitergeben.' },
-  { f:0,  t:'TRINKGLAS',          to:'Restmüll',            tip:'Gilt auch für Auflaufformen, Spiegel und Fensterglas. Ins Altglas kommen nur Flaschen und Konservengläser. Blaues Glas zum Grünglas.' },
-  { f:0,  t:'OBSTSCHALEN',        to:'Biotonne',            tip:'Auch gespritzte Zitrus- und Bananenschalen. Die Anlagen arbeiten mit bis zu 70 Grad. Altes Speiseöl kommt verschlossen in den Restmüll.' },
-  { f:0,  t:'BIO-PLASTIKBEUTEL',  to:'Meist Restmüll',      tip:'Kompostierbare Beutel verrotten zu langsam für die Anlagen. Den Bioeimer mit Zeitungspapier oder einer Papiertüte auslegen.' },
-  { f:0,  t:'LAMPEN',             to:'LED: Sammelstelle',   tip:'LED- und Energiesparlampen zur Sammelbox im Handel oder zum Wertstoffhof. Glühbirnen und Halogenlampen in den Restmüll. Keine Lampe ins Altglas.' },
-  { f:6,  t:'CHIPSDOSE',          to:'Gelber Sack',         tip:'Deckel abnehmen und einzeln einwerfen. Gilt für alle Verbundverpackungen. Bei Joghurtbechern den Aludeckel ganz abziehen. Restentleert genügt.' },
-  { f:20, t:'PFLANZENTOPF',       to:'Gelber Sack',         tip:'Töpfe, in denen Pflanzen verkauft werden, sind Verpackung. Dicke Übertöpfe kommen in den Restmüll oder die Wertstofftonne.' },
-  { f:2,  t:'DRECKIGE TEXTILIEN', to:'Restmüll',            tip:'Stark Verschmutztes, Nasses oder Schimmeliges verdirbt im Container gute Kleidung. Textilien gehören nie in den Gelben Sack.' },
-  { f:0,  t:'ALLES MIT STROM',    to:'Elektroschrott',      tip:'Blinkschuhe, Musikkarten, E-Zigaretten, Kabel. Erkennbar an der durchgestrichenen Tonne. Rückgabe im Handel oder am Wertstoffhof.' }
+  { f:9,  t:'KASSENBON',          to:'Restmüll',            tip:'Kassenbons sind meist aus beschichtetem Thermopapier. Das Umweltbundesamt rät aus Vorsorge, alle Thermopapiere in den Restmüll zu geben.' },
+  { f:0,  t:'KAPUTTE KLEIDUNG',   to:'Restmüll',            tip:'Zerschlissenes, Dreckiges und Nasses kommt in den Restmüll. In den Altkleidercontainer nur Sauberes und noch Tragbares, im Beutel verpackt.' },
+  { f:0,  t:'TRINKGLAS',          to:'Restmüll',            tip:'Gilt auch für Vasen, Auflaufformen, Spiegel und Fensterglas. Ins Altglas kommen nur Flaschen und Konservengläser. Andersfarbiges Glas zum Grünglas.' },
+  { f:0,  t:'OBSTSCHALEN',        to:'Biotonne',            tip:'Zitronenschalen und Obstreste, auch von gespritzter Ware. Kunststoff hat in der Biotonne nichts verloren, auch kein Bioplastik.' },
+  { f:0,  t:'BIO-PLASTIKBEUTEL',  to:'Nicht in die Biotonne', tip:'Kompostierbare Beutel verrotten zu langsam für die Anlagen. Den Bioeimer mit Zeitungspapier oder einer Papiertüte auslegen.' },
+  { f:0,  t:'LAMPEN',             to:'LED: Recyclinghof',   tip:'LED- und Energiesparlampen zum Recyclinghof oder zurück zum Händler. Glühbirnen und Halogenlampen in den Restmüll. Keine Lampe ins Altglas.' },
+  { f:6,  t:'CHIPSDOSE',          to:'Gelbe Tonne / Sack',  tip:'Verbundverpackungen gehören in die Gelbe Tonne. Allgemeiner Sortiertipp: Deckel abnehmen und einzeln einwerfen. Leer genügt, ausspülen muss man nicht.' },
+  { f:20, t:'PFLANZENTOPF',       to:'Gelbe Tonne / Sack',  tip:'Töpfe, in denen Pflanzen verkauft werden, sind Verpackung. Andere Kunststofftöpfe kommen auf den Recyclinghof (Container für Kunststoffe).' },
+  { f:2,  t:'DRECKIGE TEXTILIEN', to:'Restmüll',            tip:'Dreckige, nasse und zerschlissene Kleidung gehört in den Restmüll, auch Funktionsjacken. Textilien gehören nie in den Gelben Sack.' },
+  { f:0,  t:'ALLES MIT STROM',    to:'Elektroschrott',      tip:'Blinkschuhe, singende Grußkarten, E-Zigaretten, sprechendes Spielzeug. Rückgabe im Handel oder auf dem Recyclinghof.' }
 ];
-const RULES = ['Leere Verpackung: Gelber Sack. Ausspülen unnötig.', 'Deckel ab, Teile einzeln einwerfen.', 'Ins Altglas nur Flaschen und Konservengläser.',
-  'Kabel, Akku oder Batterie dran: Elektroschrott.', 'Papier mit Fett oder Beschichtung: Restmüll.'];
+const RULES = ['Leere Verpackung: Gelbe Tonne. Ausspülen unnötig.', 'Deckel ab, Teile einzeln einwerfen.', 'Ins Altglas nur Flaschen und Konservengläser.',
+  'Kabel, Akku oder Batterie dran: Elektroschrott.', 'Kassenbons aus Thermopapier: Restmüll.'];
+// Quellen für den PDF-Guide, gesammelt unten auf der Seite
+const GUIDE_SRC = 'Quellen: Stadt Heilbronn, Abfall-ABC (abfallwirtschaft.heilbronn.de) - Landkreis Heilbronn (landkreis-heilbronn.de) - Umweltbundesamt (umweltbundesamt.de) - Verpackungsgesetz, Anlage 1 (gesetze-im-internet.de)';
 
 /* =====================================================================
    3 · RECHENMODELL
@@ -1512,6 +1541,12 @@ function showCard(animate){
   }
 }
 
+// Quellen je Frage: Ebene und Name, als Link
+function srcList(q){
+  if (!q.src || !q.src.length) return '';
+  return '<ul class="qsrc">' + q.src.map(s => '<li><span class="lv">' + s.lvl + '</span><a href="' + s.url.replace(/&/g, '&amp;') +
+    '" target="_blank" rel="noopener">' + s.name + '</a></li>').join('') + '</ul>';
+}
 function renderDetail(){
   const host = el('accHost'); host.innerHTML = '';
   QUESTIONS.forEach((q, i) => {
@@ -1521,7 +1556,7 @@ function renderDetail(){
       '<span class="t">' + q.title.replace(/\.$/, '') + '</span><svg class="chev" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></button>' +
       '<div class="acc-body"><dl><dt>Frage</dt><dd>' + q.scene + '</dd><dt>Deine Antwort</dt><dd>' + answerText(i) + '</dd>' +
       (q.type === 'choice' ? '<dt>Richtig</dt><dd>' + q.options[q.right].txt + '</dd>' : '') +
-      '</dl><div class="why">' + q.why + '</div></div>';
+      '</dl><div class="why">' + q.why + '</div>' + srcList(q) + '</div>';
     item.querySelector('.acc-head').addEventListener('click', () => item.classList.toggle('open'));
     host.appendChild(item);
   });
@@ -1619,6 +1654,7 @@ function guideDraw(b, r){
   pixText(b, M + 16, ry + 13, 'FÜNF FAUSTREGELN', 1.5, COL.ink);
   RULES.forEach((t, i) => { const x = M + 16 + (i < 3 ? 0 : rw / 2), yy = ry + 43 + (i < 3 ? i : i - 3) * 16;
     b.text(x, yy, 9.5, true, (i + 1) + '.', PX.green); b.text(x + 14, yy, 9.5, false, t, COL.ink); });
+  pdfWrap(GUIDE_SRC, 7.6, false, W - 2 * M).forEach((ln, li, all) => b.text(M, PG.h - 22 - (all.length - li) * 10, 7.6, false, ln, COL.grey));
   b.text(M, PG.h - 22, 7.6, false, 'Regeln können je Kommune abweichen. Im Zweifel gilt die Abfallsatzung deiner Stadt.', COL.grey);
 }
 function renderGuidePreview(){
