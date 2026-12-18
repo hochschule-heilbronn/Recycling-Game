@@ -380,7 +380,7 @@ details.method[open] summary::after{content:"–"}
     <div class="stage" id="stageGuide">
       <div class="guide">
         <h3>Recycling-Guide.</h3>
-        <p>Eine Seite für die Küche. Die zehn Fälle aus dem Quiz und die Regeln dahinter.</p>
+        <p>Eine Seite für die Küche. Sechs Tipps für jeden Tag.</p>
         <button class="gprev" id="btn-prev" aria-label="Recycling-Guide als PDF laden"><canvas id="guidePrev" width="1190" height="1684"></canvas></button>
         <button class="btn btn-white" id="btn-pdf">PDF laden</button>
       </div>
@@ -612,23 +612,17 @@ const TYPES = [
   { name:'Kreislauf-Legende',    text:'Zehn von zehn. Die Tonnen salutieren, wenn du vorbeigehst.' }
 ];
 
-// Recycling-Guide: ein Eintrag je Frage, gleiche Reihenfolge wie QUESTIONS
-const GUIDE = [
-  { f:9,  t:'KASSENBON',          to:'Restmüll',            tip:'Kassenbons sind meist aus beschichtetem Thermopapier. Das Umweltbundesamt rät aus Vorsorge, alle Thermopapiere in den Restmüll zu geben.' },
-  { f:0,  t:'KAPUTTE KLEIDUNG',   to:'Restmüll',            tip:'Zerschlissenes, Dreckiges und Nasses kommt in den Restmüll. In den Altkleidercontainer nur Sauberes und noch Tragbares, im Beutel verpackt.' },
-  { f:0,  t:'TRINKGLAS',          to:'Restmüll',            tip:'Gilt auch für Vasen, Auflaufformen, Spiegel und Fensterglas. Ins Altglas kommen nur Flaschen und Konservengläser. Andersfarbiges Glas zum Grünglas.' },
-  { f:0,  t:'OBSTSCHALEN',        to:'Biotonne',            tip:'Zitronenschalen und Obstreste, auch von gespritzter Ware. Kunststoff hat in der Biotonne nichts verloren, auch kein Bioplastik.' },
-  { f:0,  t:'BIO-PLASTIKBEUTEL',  to:'Nicht in die Biotonne', tip:'Kompostierbare Beutel verrotten zu langsam für die Anlagen. Den Bioeimer mit Zeitungspapier oder einer Papiertüte auslegen.' },
-  { f:0,  t:'LAMPEN',             to:'LED: Recyclinghof',   tip:'LED- und Energiesparlampen zum Recyclinghof oder zurück zum Händler. Glühbirnen und Halogenlampen in den Restmüll. Keine Lampe ins Altglas.' },
-  { f:6,  t:'CHIPSDOSE',          to:'Gelbe Tonne / Sack',  tip:'Verbundverpackungen gehören in die Gelbe Tonne. Allgemeiner Sortiertipp: Deckel abnehmen und einzeln einwerfen. Leer genügt, ausspülen muss man nicht.' },
-  { f:20, t:'PFLANZENTOPF',       to:'Gelbe Tonne / Sack',  tip:'Töpfe, in denen Pflanzen verkauft werden, sind Verpackung. Andere Kunststofftöpfe kommen auf den Recyclinghof (Container für Kunststoffe).' },
-  { f:2,  t:'DRECKIGE TEXTILIEN', to:'Restmüll',            tip:'Dreckige, nasse und zerschlissene Kleidung gehört in den Restmüll, auch Funktionsjacken. Textilien gehören nie in den Gelben Sack.' },
-  { f:0,  t:'ALLES MIT STROM',    to:'Elektroschrott',      tip:'Blinkschuhe, singende Grußkarten, E-Zigaretten, sprechendes Spielzeug. Rückgabe im Handel oder auf dem Recyclinghof.' }
+// Recycling-Guide: sechs Tipps für jeden Tag, aus den geprüften Quellen
+const TIPS = [
+  { ico:'becher',  t:'DECKEL AB',   to:'Becher und Deckel trennen',  tip:'Zieh den Aludeckel vom Joghurtbecher ab. Beides kommt in die Gelbe Tonne, aber einzeln.' },
+  { ico:'glas',    t:'SCHERBEN',    to:'Kaputtes Glas in den Restmüll', tip:'Zerbrochene Trinkgläser, Vasen und Spiegel gehören in den Restmüll. Ins Altglas kommen nur Flaschen und Gläser von Marmelade, Gurken und Co.' },
+  { ico:'karton',  t:'MILCHKARTON', to:'Ab in die Gelbe Tonne',      tip:'Milch- und Saftkartons bestehen aus Pappe, Kunststoff und Alu. Darum gehören sie in die Gelbe Tonne.' },
+  { ico:'tasche',  t:'STOFFBEUTEL', to:'Immer wieder benutzen',      tip:'Baumwolle braucht viel Wasser und Pestizide. Erst nach 50 bis 150 Einkäufen ist ein Stoffbeutel fürs Klima besser als eine Plastiktüte.' },
+  { ico:'bio',     t:'BIOTONNE',    to:'Ohne Plastiktüte',           tip:'Auch die kompostierbare Tüte verrottet zu langsam. Wickle Küchenabfälle in Zeitungspapier oder nimm eine Papiertüte.' },
+  { ico:'akku',    t:'BATTERIEN',   to:'Ab in die Sammelbox',        tip:'Alte Batterien nie in den Hausmüll. Läden, die Batterien verkaufen, nehmen sie zurück. Die Box steht oft an der Kasse.' }
 ];
-const RULES = ['Leere Verpackung: Gelbe Tonne. Ausspülen unnötig.', 'Deckel ab, Teile einzeln einwerfen.', 'Ins Altglas nur Flaschen und Konservengläser.',
-  'Kabel, Akku oder Batterie dran: Elektroschrott.', 'Kassenbons aus Thermopapier: Restmüll.'];
 // Quellen für den PDF-Guide, gesammelt unten auf der Seite
-const GUIDE_SRC = 'Quellen: Stadt Heilbronn, Abfall-ABC (abfallwirtschaft.heilbronn.de) - Landkreis Heilbronn (landkreis-heilbronn.de) - Umweltbundesamt (umweltbundesamt.de) - Verpackungsgesetz, Anlage 1 (gesetze-im-internet.de)';
+const GUIDE_SRC = 'Quellen: Stadt Heilbronn, Abfall-ABC (abfallwirtschaft.heilbronn.de) - Landkreis Heilbronn (landkreis-heilbronn.de) - Umweltbundesamt (umweltbundesamt.de) - NABU (nabu.de)';
 
 /* =====================================================================
    3 · RECHENMODELL
@@ -1250,8 +1244,47 @@ const mountIcon = (() => {
       [2, 30, 8, 24].forEach((x, i) => { const y = (f * 3 + i * 9) % 34 - 2; r(x, y, 1, 3, '#38bdf8'); }); },
     schuh(f){ const P1 = '#f472b6'; shape([[6, 10, 7, 4], [6, 14, 13, 8], [19, 17, 8, 5]], P1); r(6, 10, 1, 12, '#f9a8d4'); r(23, 18, 4, 4, '#fbcfe8'); r(8, 18, 8, 1, '#be185d'); r(12, 14, 6, 1, '#ffffff'); r(13, 16, 6, 1, '#ffffff'); r(8, 10, 4, 1, '#be185d');
       shape([[5, 23, 23, 3]], '#ffffff'); const cols = ['#ef4444', '#22c55e', '#3b82f6', '#fde047']; [8, 13, 18, 23].forEach((x, i) => { const lit = (f + i) % 4 === 0; r(x, 24, 2, 1, lit ? cols[i] : '#cbd5e1'); if (lit){ r(x - 1, 28, 4, 1, cols[i]); r(x, 29, 2, 1, cols[i]); } });
-      const b = f % 8 < 4 ? 0 : 1; r(22, 8 + b, 3, 2, O); r(24, 2 + b, 1, 7, O); r(24, 2 + b, 4, 1, O); r(27, 3 + b, 1, 2, O); }
+      const b = f % 8 < 4 ? 0 : 1; r(22, 8 + b, 3, 2, O); r(24, 2 + b, 1, 7, O); r(24, 2 + b, 4, 1, O); r(27, 3 + b, 1, 2, O); },
+    gelb(f){ binIco(f, '#facc15', '#ca8a04', '#fef08a', 'gelb'); },
+    bio(f){ binIco(f, '#a0522d', '#6b3410', '#d08a5a', 'bio'); },
+    becher(f){ const up = f % 12 < 6 ? 0 : 1, k = f % 12;
+      for (let y = 12; y <= 27; y++){ const i = Math.floor((y - 12) / 6); r(8 + i, y, 16 - i * 2, 1, O); if (y < 27){ r(9 + i, y, 14 - i * 2, 1, '#ffffff'); r(20 - i, y, 2, 1, '#d1d5db'); } }
+      r(10, 16, 12, 5, '#60a5fa'); r(11, 17, 5, 1, '#dbeafe'); r(7, 11, 18, 2, O); r(8, 11, 16, 1, '#e5e7eb');
+      if (up){ const dy = Math.min(5, k - 5); shape([[9 + dy, 6 - dy, 14, 2]], '#cbd5e1'); r(9 + dy, 6 - dy, 14, 1, '#f1f5f9'); r(22 + dy, 4 - dy, 3, 2, '#cbd5e1'); }
+      else { r(8, 9, 16, 2, '#cbd5e1'); r(8, 9, 16, 1, '#f1f5f9'); }
+      shape([[25, 12, 2, 12]], '#9ca3af'); shape([[24, 22, 4, 5]], '#9ca3af'); r(25, 23, 2, 3, '#d1d5db'); },
+    flasche(f){ const gb = '#22c55e', gd = '#15803d';
+      shape([[7, 5, 4, 5], [5, 10, 8, 18]], gb); r(11, 10, 2, 18, gd); r(6, 12, 1, 12, '#86efac'); r(7, 4, 4, 1, '#ca8a04'); r(5, 16, 8, 5, '#fef3c7'); r(6, 17, 6, 1, '#d97706');
+      shape([[17, 14, 10, 14]], '#dbeafe'); r(17, 12, 10, 2, '#9ca3af'); r(17, 12, 10, 1, '#d1d5db'); r(25, 14, 2, 14, '#93c5fd'); r(18, 15, 1, 10, '#ffffff'); r(18, 20, 8, 6, '#ef4444'); r(19, 21, 2, 1, '#fca5a5');
+      if (f % 6 < 3) plus(28, 6, '#facc15'); else plus(15, 4, '#facc15'); },
+    akku(f){ const t = f % 16, dy = Math.min(9, t);
+      shape([[4, 18, 24, 10]], '#16a34a'); r(4, 18, 24, 2, '#4ade80'); r(24, 18, 4, 10, '#15803d'); r(9, 18, 14, 2, '#0b0b12'); r(8, 22, 16, 4, '#ffffff'); r(10, 23, 2, 2, '#16a34a'); r(13, 23, 2, 2, '#16a34a'); r(16, 23, 6, 2, '#9ca3af');
+      if (t < 12){ shape([[13, 2 + dy, 6, 12]], '#1f2937'); r(13, 2 + dy, 6, 4, '#facc15'); r(13, 2 + dy, 1, 12, '#4b5563'); r(15, 1 + dy, 2, 1, O); r(15, 3 + dy, 2, 2, '#ffffff'); }
+      else { plus(27, 12, '#facc15'); plus(5, 13, '#facc15'); } },
+    karton(f){ const b = f % 8 < 4 ? 0 : 1;
+      shape([[9, 13 + b, 14, 15], [11, 9 + b, 10, 4]], '#ffffff'); r(19, 9 + b, 2, 4, '#d1d5db'); r(20, 13 + b, 3, 15, '#d1d5db');
+      for (let i = 0; i < 4; i++) r(9 + i, 12 - i + b, 14 - i * 2, 1, i % 2 ? '#e5e7eb' : '#ffffff');
+      r(15, 5 + b, 3, 3, O); r(16, 6 + b, 1, 1, '#3b82f6'); r(9, 18 + b, 14, 6, '#3b82f6'); r(11, 20 + b, 6, 2, '#ffffff'); r(9, 27 + b, 14, 1, '#9ca3af');
+      if (f % 6 < 3) plus(26, 8, '#facc15'); else plus(5, 10, '#facc15'); },
+    tasche(f){ const sw = f % 8 < 4 ? 0 : 1, C1 = '#efe3c8', C2 = '#d6c6a2';
+      for (let i = 0; i < 2; i++){ const hx = 10 + i * 9 + sw; r(hx, 4, 2, 9, O); r(hx + 1, 4, 1, 8, C2); r(hx, 3, 4, 2, O); r(hx + 1, 4, 2, 1, C2); }
+      shape([[7, 12, 18, 17]], C1); r(22, 12, 3, 17, C2); r(7, 12, 18, 1, '#f8f1e0'); r(7, 27, 18, 2, C2);
+      disc(15, 20, 4, '#16a34a'); r(15, 16, 1, 8, '#bbf7d0'); r(13, 19, 2, 1, '#bbf7d0'); r(16, 21, 2, 1, '#bbf7d0');
+      const k = f % 12; if (k < 8){ r(27, 8 + k, 2, 3, '#38bdf8'); r(27, 8 + k, 1, 1, '#bae6fd'); } },
+    hahn(f){ const k = f % 8;
+      shape([[3, 8, 15, 4], [15, 12, 4, 5]], '#9ca3af'); r(3, 8, 15, 1, '#e5e7eb'); r(15, 12, 1, 5, '#e5e7eb'); shape([[8, 4, 6, 2], [10, 6, 2, 2]], '#e5484d');
+      r(16, 18 + k, 2, 3, '#38bdf8'); r(16, 18 + k, 1, 1, '#bae6fd');
+      shape([[8, 26, 18, 3]], '#cbd5e1'); r(9, 25, 16, 1, '#e5e7eb');
+      if (f % 6 < 3) plus(26, 6, '#facc15'); }
   };
+  function binIco(f, c, cd, cl, kind){ const open = f % 16 > 7, drop = f % 16;
+    shape([[8, 11, 16, 16]], c); r(22, 11, 2, 16, cd); r(8, 11, 2, 16, cl); r(12, 14, 1, 10, cd); r(19, 14, 1, 10, cd); r(9, 27, 14, 1, O); r(9, 28, 3, 2, O); r(20, 28, 3, 2, O);
+    r(13, 16, 6, 6, '#ffffff'); r(14, 17, 4, 4, cd); r(15, 18, 2, 2, '#ffffff');
+    if (open){ shape([[4, 3, 3, 8]], c); r(5, 3, 1, 8, cl); r(8, 10, 16, 1, '#0b0b12'); }
+    else { shape([[7, 8, 18, 2]], c); r(7, 8, 18, 1, cl); r(13, 6, 6, 1, O); }
+    if (open){ const y = Math.min(8, (drop - 8) * 2);
+      if (kind === 'gelb'){ shape([[14, y - 2, 4, 5]], '#e5484d'); r(14, y - 2, 4, 1, '#d1d5db'); }
+      else { disc(16, y, 2, '#e5484d'); r(16, y - 4, 1, 2, '#2f7d32'); } } }
   const mount = (host, key) => { const cv = document.createElement('canvas'); cv.width = cv.height = 32; cv.className = 'pxi'; const ctx = cv.getContext('2d'); let f = 0;
     const draw = () => { if (f > 3 && !cv.isConnected){ clearInterval(t); return; } g = ctx; ctx.clearRect(0, 0, 32, 32); (ICONS[key] || ICONS.bon)(f); f++; };
     host.replaceChildren(cv); const t = setInterval(draw, 150); draw(); };
@@ -1628,32 +1661,27 @@ function guideDraw(b, r){
   const W = PG.w, M = 36, bh = W * 140 / 600;
   b.image(0, 0, W, bh);
   pixText(b, M, 24, 'RECYCLING-GUIDE', 3.2, COL.white, PX.navy);
-  b.text(M + 1, 71, 10.5, true, 'Zehn Fälle aus dem Quiz. Die Regeln dahinter für jeden Tag.', PX.navy);
-  b.text(M, 70, 10.5, true, 'Zehn Fälle aus dem Quiz. Die Regeln dahinter für jeden Tag.', COL.white);
+  b.text(M + 1, 71, 10.5, true, 'Sechs Tipps für jeden Tag.', PX.navy);
+  b.text(M, 70, 10.5, true, 'Sechs Tipps für jeden Tag.', COL.white);
 
   b.rect(0, bh, W, 34, PX.dark);
   pixText(b, M, bh + 11.5, 'DEIN TYP: ' + r.type.name, 1.6, PX.greenB);
   const rs = 'PLATZ ' + r.rank + ' - ' + Math.round(r.points) + ' VON 10';
   pixText(b, W - M - pixW(rs, 1.6), bh + 11.5, rs, 1.6, COL.white);
 
-  const y0 = bh + 34 + 24, rowH = 96, gap = 22, colW = (W - 2 * M - gap) / 2;
-  GUIDE.forEach((it, i) => {
-    const x = M + (i % 2) * (colW + gap), y = y0 + (i >> 1) * rowH, tx = x + 60, a = state.answers[i], ok = !!a && a.score >= 1;
-    b.rect(x, y, 50, 50, PX.dark); b.rect(x + 2, y + 2, 46, 46, PX.tile);
-    pixIcon(b, x + 5, y + 5, QUESTIONS[i].pix, it.f, 1.25);
-    b.rect(x - 6, y - 6, 15, 15, PX.dark); b.rect(x - 4.5, y - 4.5, 12, 12, ok ? PX.green : PX.red);
-    (ok ? [[0, 2], [1, 3], [2, 2], [3, 1], [4, 0]] : [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [4, 0], [3, 1], [1, 3], [0, 4]])
-      .forEach(p => b.rect(x - 3 + p[0] * 1.8, y - 2.6 + p[1] * 1.8, 1.86, 1.86, COL.white));
-    pixText(b, tx, y + 1, it.t, 1.3, COL.ink);
-    b.text(tx, y + 26, 10.5, true, it.to, PX.green);
-    pdfWrap(it.tip, 8.8, false, colW - 60).forEach((ln, li) => b.text(tx, y + 40 + li * 11.4, 8.8, false, ln, COL.ink));
+  // Sechs Tipps als Kacheln, im Stil der Quiz-Antworten
+  const y0 = bh + 34 + 38, rowH = 200, gap = 26, colW = (W - 2 * M - gap) / 2, ic = 84;
+  TIPS.forEach((it, i) => {
+    const x = M + (i % 2) * (colW + gap), y = y0 + (i >> 1) * rowH, tx = x + ic + 16;
+    b.rect(x, y, ic, ic, PX.dark); b.rect(x + 2.5, y + 2.5, ic - 5, ic - 5, PX.tile);
+    pixIcon(b, x + 10, y + 10, it.ico, 9, 2);
+    b.rect(x - 8, y - 8, 24, 24, PX.dark); b.rect(x - 6, y - 6, 20, 20, PX.green);
+    pixText(b, x - 1, y - 3, String(i + 1), 1.8, COL.white);
+    pixText(b, tx, y + 2, it.t, 2, COL.ink);
+    pdfWrap(it.to, 13, true, colW - ic - 16).forEach((ln, li) => b.text(tx, y + 38 + li * 15, 13, true, ln, PX.green));
+    const t0 = y + 38 + (pdfWrap(it.to, 13, true, colW - ic - 16).length - 1) * 15 + 22;
+    pdfWrap(it.tip, 11, false, colW - ic - 16).forEach((ln, li) => b.text(tx, t0 + li * 14.5, 11, false, ln, COL.ink));
   });
-
-  const ry = y0 + 5 * rowH + 2, rw = W - 2 * M;
-  b.rect(M, ry, rw, 92, PX.dark); b.rect(M + 2, ry + 2, rw - 4, 88, PX.tile);
-  pixText(b, M + 16, ry + 13, 'FÜNF FAUSTREGELN', 1.5, COL.ink);
-  RULES.forEach((t, i) => { const x = M + 16 + (i < 3 ? 0 : rw / 2), yy = ry + 43 + (i < 3 ? i : i - 3) * 16;
-    b.text(x, yy, 9.5, true, (i + 1) + '.', PX.green); b.text(x + 14, yy, 9.5, false, t, COL.ink); });
   pdfWrap(GUIDE_SRC, 7.6, false, W - 2 * M).forEach((ln, li, all) => b.text(M, PG.h - 22 - (all.length - li) * 10, 7.6, false, ln, COL.grey));
   b.text(M, PG.h - 22, 7.6, false, 'Regeln können je Kommune abweichen. Im Zweifel gilt die Abfallsatzung deiner Stadt.', COL.grey);
 }
